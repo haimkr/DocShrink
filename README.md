@@ -4,11 +4,19 @@
 
 כלי חינמי להקטנת קובצי PDF ולפיצול שלהם, בעברית ובאנגלית. הכול קורה בתוך הדפדפן: הקובץ לא נשלח לשום שרת.
 
+**לאתר:** https://haimkr.github.io/DocShrink/
+
+מצאתם תקלה או שיש לכם רעיון? [כתבו כאן](https://github.com/haimkr/DocShrink/issues). אל תצרפו קבצים עם מידע אישי, כי כולם יכולים לראות אותם.
+
 **הבהרה:** זה כלי קהילתי, ללא מטרות רווח. הוא ניתן כמו שהוא וללא אחריות. שמרו תמיד את הקובץ המקורי, ובדקו את התוצאה לפני ששולחים אותה.
 
 </div>
 
 A free tool that shrinks PDF files and splits them into smaller parts, in Hebrew and English. Everything runs in the browser, and your files are never uploaded.
+
+**Try it:** https://haimkr.github.io/DocShrink/
+
+Found a problem or have an idea? [Open an issue](https://github.com/haimkr/DocShrink/issues). Issues are public, so don't attach files with personal information.
 
 **Disclaimer:** This is a non-commercial community project, provided as is and without warranty of any kind. Always keep your original file and check the result before you send it.
 
