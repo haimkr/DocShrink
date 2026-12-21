@@ -1,0 +1,37 @@
+# DocShrink
+
+<div dir="rtl">
+
+כלי חינמי להקטנת קובצי PDF ולפיצול שלהם, בעברית ובאנגלית. הכול קורה בתוך הדפדפן: הקובץ לא נשלח לשום שרת.
+
+**הבהרה:** זה כלי קהילתי, ללא מטרות רווח. הוא ניתן כמו שהוא וללא אחריות. שמרו תמיד את הקובץ המקורי, ובדקו את התוצאה לפני ששולחים אותה.
+
+</div>
+
+A free tool that shrinks PDF files and splits them into smaller parts, in Hebrew and English. Everything runs in the browser, and your files are never uploaded.
+
+**Disclaimer:** This is a non-commercial community project, provided as is and without warranty of any kind. Always keep your original file and check the result before you send it.
+
+## What it does
+
+- Compresses the images inside a PDF and keeps the text as text where it can
+- Splits a PDF by target size, by number of pages, or by page ranges you choose
+- Shows the pages before and after, side by side
+
+The page loads its fonts from Google Fonts. Nothing else comes from another site.
+
+## Run it
+
+You need [Bun](https://bun.sh).
+
+```
+bun install
+bun run dev
+bun run build
+```
+
+The `dist` folder is a static site that works at any address, including a GitHub Pages sub-path.
+
+## Licenses
+
+The code is under the [MIT license](LICENSE). The build writes `third-party-licenses.txt` with the license of every library the site uses.
