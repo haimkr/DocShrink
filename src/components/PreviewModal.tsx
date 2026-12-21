@@ -18,6 +18,7 @@ import type { PDFDocumentInfo, CompressionResult } from '../types/pdf';
 import { formatBytes, renderPageHighResPreview } from '../utils/pdfEngine';
 import { logger } from '../utils/logger';
 
+import { useDialog } from '../utils/useDialog';
 interface PreviewModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -35,6 +36,7 @@ export const PreviewModal: React.FC<PreviewModalProps> = ({
   compressResult,
   initialPage = 1,
 }) => {
+  const dialogRef = useDialog<HTMLDivElement>(isOpen, onClose);
   const [currentPage, setCurrentPage] = useState<number>(initialPage);
   const [viewMode, setViewMode] = useState<ViewMode>(compressResult ? 'compressed' : 'original');
   const [zoomLevel, setZoomLevel] = useState<number>(100);
@@ -143,7 +145,12 @@ export const PreviewModal: React.FC<PreviewModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/85 backdrop-blur-md animate-in fade-in duration-200"
+      ref={dialogRef}
+      tabIndex={-1}
+      role="dialog"
+      aria-modal="true"
+      aria-label="תצוגה מקדימה ובדיקת איכות"
+      className="outline-none fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/85 backdrop-blur-md animate-in fade-in duration-200"
       dir="rtl"
     >
       <div className="relative w-full max-w-5xl h-[92vh] max-h-[900px] bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
@@ -213,6 +220,7 @@ export const PreviewModal: React.FC<PreviewModalProps> = ({
           <button
             type="button"
             onClick={onClose}
+            aria-label="סגור"
             className="w-8 h-8 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-all touch-manipulation"
             title="סגור תצוגה מקדימה"
           >
@@ -324,7 +332,7 @@ export const PreviewModal: React.FC<PreviewModalProps> = ({
                       style={{ transform: `scale(${zoomLevel / 100})`, transformOrigin: 'center center' }}
                     />
                   ) : (
-                    <div className="text-xs text-slate-500">טוען מקור...</div>
+                    <div className="text-xs text-slate-400">טוען מקור...</div>
                   )}
                 </div>
               </div>
@@ -344,7 +352,7 @@ export const PreviewModal: React.FC<PreviewModalProps> = ({
                       style={{ transform: `scale(${zoomLevel / 100})`, transformOrigin: 'center center' }}
                     />
                   ) : (
-                    <div className="text-xs text-slate-500">טוען דחוס...</div>
+                    <div className="text-xs text-slate-400">טוען דחוס...</div>
                   )}
                 </div>
               </div>
@@ -361,7 +369,7 @@ export const PreviewModal: React.FC<PreviewModalProps> = ({
                     style={{ transform: `scale(${zoomLevel / 100})`, transformOrigin: 'center center' }}
                   />
                 ) : (
-                  <div className="text-xs text-slate-500">טוען תצוגה מקדימה...</div>
+                  <div className="text-xs text-slate-400">טוען תצוגה מקדימה...</div>
                 )
               ) : (
                 origPreview ? (
@@ -372,7 +380,7 @@ export const PreviewModal: React.FC<PreviewModalProps> = ({
                     style={{ transform: `scale(${zoomLevel / 100})`, transformOrigin: 'center center' }}
                   />
                 ) : (
-                  <div className="text-xs text-slate-500">טוען תצוגה מקדימה...</div>
+                  <div className="text-xs text-slate-400">טוען תצוגה מקדימה...</div>
                 )
               )}
             </div>

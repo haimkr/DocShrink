@@ -377,8 +377,20 @@ export const StudentModeHebrew: React.FC<StudentModeHebrewProps> = ({
     }
   };
 
+  // Read aloud by screen readers when the state changes
+  const statusMessage = isCompressing
+    ? 'דוחס את הקובץ'
+    : isSplitting
+      ? 'מפצל את הקובץ'
+      : splitParts
+        ? `נוצרו ${splitParts.length} קבצים להורדה`
+        : compressResult
+          ? `הקובץ מוכן להורדה, ${formatBytes(compressResult.compressedSize)}`
+          : '';
+
   return (
     <div className="space-y-6 sm:space-y-8 max-w-2xl mx-auto px-1 sm:px-0 pb-36 sm:pb-40" dir="rtl">
+      <p role="status" className="sr-only">{statusMessage}</p>
       {/* Friendly Hero Header */}
       <div className="text-center space-y-2.5 pt-1">
         <div className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/25 text-blue-300">
@@ -510,7 +522,7 @@ export const StudentModeHebrew: React.FC<StudentModeHebrewProps> = ({
 
       {/* In-app Error Toast */}
       {errorMessage && (
-        <div className="p-3 bg-rose-950/80 border border-rose-500/60 rounded-xl text-rose-200 text-xs flex items-center justify-between gap-2 shadow-lg animate-in fade-in">
+        <div role="alert" className="p-3 bg-rose-950/80 border border-rose-500/60 rounded-xl text-rose-200 text-xs flex items-center justify-between gap-2 shadow-lg animate-in fade-in">
           <div className="flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
             <span>{errorMessage}</span>
@@ -537,6 +549,26 @@ export const StudentModeHebrew: React.FC<StudentModeHebrewProps> = ({
           ) : (
             <>
               {/* Friendly Dropzone */}
+              {/* Accessible Hidden Input with font-size: 16px to prevent mobile zoom */}
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".pdf,application/pdf"
+                className="sr-only"
+                style={{ fontSize: '16px' }}
+                tabIndex={-1}
+                aria-hidden="true"
+                onChange={(e) => {
+                  if (e.target.files && e.target.files[0]) {
+                    const file = e.target.files[0];
+                    logger.info('StudentMode', `File selected: ${file.name} (${file.size} bytes)`);
+                    setErrorMessage(null);
+                    setCompressResult(null);
+                    setSplitParts(null);
+                    onFileSelect(file);
+                  }
+                }}
+              />
               <div
                 onDragOver={(e) => {
                   e.preventDefault();
@@ -544,33 +576,21 @@ export const StudentModeHebrew: React.FC<StudentModeHebrewProps> = ({
                 }}
                 onDragLeave={() => setIsDragOver(false)}
                 onDrop={handleDrop}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    fileInputRef.current?.click();
+                  }
+                }}
                 onClick={() => fileInputRef.current?.click()}
-                className={`cursor-pointer transition-all duration-200 rounded-2xl border-2 border-dashed p-6 sm:p-10 text-center bg-slate-900/70 hover:bg-slate-900 active:scale-[0.99] touch-manipulation ${
+                className={`outline-none focus-visible:ring-2 focus-visible:ring-blue-400 cursor-pointer transition-all duration-200 rounded-2xl border-2 border-dashed p-6 sm:p-10 text-center bg-slate-900/70 hover:bg-slate-900 active:scale-[0.99] touch-manipulation ${
                   isDragOver
                     ? 'border-blue-400 bg-blue-950/30'
                     : 'border-slate-800 hover:border-blue-500/60'
                 }`}
               >
-                {/* Accessible Hidden Input with font-size: 16px to prevent mobile zoom */}
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept=".pdf,application/pdf"
-                  className="sr-only"
-                  style={{ fontSize: '16px' }}
-                  tabIndex={-1}
-                  aria-hidden="true"
-                  onChange={(e) => {
-                    if (e.target.files && e.target.files[0]) {
-                      const file = e.target.files[0];
-                      logger.info('StudentMode', `File selected: ${file.name} (${file.size} bytes)`);
-                      setErrorMessage(null);
-                      setCompressResult(null);
-                      setSplitParts(null);
-                      onFileSelect(file);
-                    }
-                  }}
-                />
 
                 <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-blue-600/15 border border-blue-500/30 text-blue-400 mx-auto flex items-center justify-center mb-3">
                   <UploadCloud className="w-6 h-6 sm:w-7 sm:h-7" />
@@ -976,7 +996,7 @@ export const StudentModeHebrew: React.FC<StudentModeHebrewProps> = ({
                           referrerPolicy="no-referrer"
                         />
                       ) : (
-                        <div className="w-full h-full flex flex-col items-center justify-center text-slate-600 text-[10px] gap-1 p-1">
+                        <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 text-[10px] gap-1 p-1">
                           <div className="w-4 h-4 border-2 border-slate-700 border-t-blue-500 rounded-full animate-spin" />
                           <span>טוען...</span>
                         </div>

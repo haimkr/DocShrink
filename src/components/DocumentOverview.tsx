@@ -105,8 +105,8 @@ export const DocumentOverview: React.FC<DocumentOverviewProps> = ({
                     referrerPolicy="no-referrer"
                   />
                 ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center text-slate-600 text-xs gap-1">
-                    <FileText className="w-5 h-5 text-slate-700" />
+                  <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 text-xs gap-1">
+                    <FileText className="w-5 h-5 text-slate-400" />
                     <span>Page {page.pageNumber}</span>
                   </div>
                 )}
@@ -115,7 +115,7 @@ export const DocumentOverview: React.FC<DocumentOverviewProps> = ({
               {/* Page Number Footer */}
               <div className="px-2 py-1 bg-slate-900/90 border-t border-slate-800 text-[11px] font-mono tabular-nums text-slate-400 flex items-center justify-between">
                 <span>P.{page.pageNumber}</span>
-                <span className="text-[10px] text-slate-600">
+                <span className="text-[10px] text-slate-400">
                   {Math.round(page.width)}x{Math.round(page.height)}
                 </span>
               </div>

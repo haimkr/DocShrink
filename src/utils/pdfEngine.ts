@@ -41,6 +41,8 @@ export async function loadPdfDocument(
 
   // Pure pdf-lib structure inspection: 100% memory safe, zero canvas allocation, zero worker crash risk
   const pdfDoc = await PDFDocument.load(rawBytes, { ignoreEncryption: true });
+  // pdf-lib can't decrypt, so the output would be a broken file that looks like a success
+  if (pdfDoc.isEncrypted) throw new Error('The PDF is protected by a password or permissions');
   const pageCount = pdfDoc.getPageCount();
   const pdfPages = pdfDoc.getPages();
 

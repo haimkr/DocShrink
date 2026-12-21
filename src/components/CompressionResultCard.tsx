@@ -62,7 +62,7 @@ export const CompressionResultCard: React.FC<CompressionResultCardProps> = ({
         </div>
 
         <div className="flex items-center gap-2 text-xs text-slate-400 font-mono tabular-nums self-end sm:self-center">
-          <Clock className="w-3.5 h-3.5 text-slate-500" />
+          <Clock className="w-3.5 h-3.5 text-slate-400" />
           <span>Processed in {(result.processingTimeMs / 1000).toFixed(1)}s</span>
         </div>
       </div>
@@ -77,7 +77,7 @@ export const CompressionResultCard: React.FC<CompressionResultCardProps> = ({
           <div className="text-2xl font-bold font-mono tabular-nums text-slate-300">
             {formatBytes(result.originalSize)}
           </div>
-          <span className="text-[11px] text-slate-500 mt-1 block">Uncompressed file</span>
+          <span className="text-[11px] text-slate-400 mt-1 block">Uncompressed file</span>
         </div>
 
         {/* Compressed */}
@@ -180,7 +180,7 @@ export const CompressionResultCard: React.FC<CompressionResultCardProps> = ({
             className={`w-full sm:w-auto px-6 py-2.5 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-2 shadow-lg ${
               isOverTarget
                 ? 'bg-slate-800 hover:bg-slate-700 text-white border border-slate-700'
-                : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-500/20'
+                : 'bg-emerald-700 hover:bg-emerald-800 text-white shadow-emerald-500/20'
             }`}
           >
             <Download className="w-4 h-4" />

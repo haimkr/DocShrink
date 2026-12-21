@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   FileDown,
   Sparkles,
@@ -98,8 +98,8 @@ export default function App() {
       logger.error('App', 'Failed to load PDF document', err);
       setGlobalError(
         appMode === 'simple-hebrew'
-          ? 'לא הצלחנו לפתוח את הקובץ. ודא שזהו קובץ PDF תקין שאינו מוגן בסיסמה.'
-          : 'Unable to parse PDF. Please ensure it is a valid, uncorrupted, unencrypted PDF.'
+          ? 'לא הצלחנו לפתוח את הקובץ. ודא שזהו קובץ PDF תקין, בלי סיסמה ובלי הגבלת הרשאות.'
+          : 'Unable to parse PDF. Make sure it is a valid PDF without a password or permission limits.'
       );
     } finally {
       setIsLoadingDoc(false);
@@ -194,6 +194,10 @@ export default function App() {
   };
 
   const isHebrew = appMode === 'simple-hebrew';
+
+  useEffect(() => {
+    window.document.documentElement.lang = isHebrew ? 'he' : 'en';
+  }, [isHebrew]);
 
   return (
     <div
@@ -294,7 +298,7 @@ export default function App() {
 
       {/* Global In-App Toast Banner */}
       {globalError && (
-        <div className="bg-rose-950/90 border-b border-rose-500/50 px-4 py-2.5 text-rose-200 text-xs shadow-lg animate-in slide-in-from-top">
+        <div role="alert" className="bg-rose-950/90 border-b border-rose-500/50 px-4 py-2.5 text-rose-200 text-xs shadow-lg animate-in slide-in-from-top">
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
             <div className="flex items-center gap-2 min-w-0">
               <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
@@ -311,6 +315,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setGlobalError(null)}
+                aria-label={isHebrew ? 'סגור' : 'Close'}
                 className="p-1 rounded bg-rose-900/60 hover:bg-rose-800 text-rose-300 hover:text-white"
               >
                 <X className="w-3.5 h-3.5" />
@@ -361,7 +366,7 @@ export default function App() {
                 Easily reduce document sizes to fit standard <span className="text-slate-200 font-semibold">4.5 MB</span> safe email and messaging thresholds. If a file remains too large, DocShrink automatically calculates and recommends page splits.
               </p>
 
-              <div className="flex items-center justify-center gap-6 text-xs text-slate-500 pt-1">
+              <div className="flex items-center justify-center gap-6 text-xs text-slate-400 pt-1">
                 <span>4.5 MB Default Safe Target</span>
                 <span aria-hidden="true">·</span>
                 <span>Direct PDF & ZIP Downloads</span>
@@ -410,6 +415,15 @@ export default function App() {
                   fileSize={document.fileSize}
                   pageCount={document.pageCount}
                 />
+
+                {/* Read aloud by screen readers when the state changes */}
+                <p role="status" className="sr-only">
+                  {isCompressing
+                    ? 'Compressing the file'
+                    : compressionResult
+                      ? `File ready to download, ${formatBytes(compressionResult.compressedSize)}`
+                      : ''}
+                </p>
 
                 {isCompressing && (
                   <div className="border border-blue-500/30 bg-slate-900/90 rounded-xl p-6 text-center space-y-3 shadow-xl backdrop-blur-sm">
@@ -472,7 +486,7 @@ export default function App() {
 
       {/* Footer */}
       <footer className="border-t border-slate-900 bg-slate-950/80 py-6 mt-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div className="flex items-center gap-2">
             <span className="font-semibold text-slate-300">DocShrink</span>
             <span>·</span>

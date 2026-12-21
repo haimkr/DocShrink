@@ -74,27 +74,35 @@ export const Dropzone: React.FC<DropzoneProps> = ({
       ) : (
         <div className="max-w-4xl mx-auto space-y-6">
           {/* Main Drop Area */}
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".pdf,application/pdf"
+            className="sr-only"
+            style={{ fontSize: '16px' }}
+            tabIndex={-1}
+            aria-hidden="true"
+            onChange={handleFileInputChange}
+          />
           <div
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                fileInputRef.current?.click();
+              }
+            }}
             onClick={() => fileInputRef.current?.click()}
-            className={`cursor-pointer transition-all duration-200 rounded-2xl border-2 border-dashed p-10 md:p-14 text-center bg-slate-900/60 hover:bg-slate-900/90 ${
+            className={`outline-none focus-visible:ring-2 focus-visible:ring-blue-400 cursor-pointer transition-all duration-200 rounded-2xl border-2 border-dashed p-10 md:p-14 text-center bg-slate-900/60 hover:bg-slate-900/90 ${
               isDragOver
                 ? 'border-blue-500 bg-blue-950/20 shadow-lg shadow-blue-500/10 scale-[1.005]'
                 : 'border-slate-800 hover:border-slate-700'
             }`}
           >
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept=".pdf,application/pdf"
-              className="sr-only"
-              style={{ fontSize: '16px' }}
-              tabIndex={-1}
-              aria-hidden="true"
-              onChange={handleFileInputChange}
-            />
 
             <div className="w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-400 mx-auto flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
               <UploadCloud className="w-8 h-8" />

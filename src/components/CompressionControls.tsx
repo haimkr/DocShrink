@@ -112,7 +112,7 @@ export const CompressionControls: React.FC<CompressionControlsProps> = ({
               {formatBytes(fileSize)}
             </span>
           </div>
-          <span className="text-slate-600">/</span>
+          <span className="text-slate-400">/</span>
           <div className="text-slate-400">
             Target:{' '}
             <span className={`font-mono tabular-nums font-semibold ${isOverTarget ? 'text-amber-400' : 'text-emerald-400'}`}>
@@ -204,12 +204,13 @@ export const CompressionControls: React.FC<CompressionControlsProps> = ({
             </button>
             <input
               type="number"
+              aria-label="Target size in MB"
               step="0.5"
               min="0.5"
               max="100"
               value={settings.targetSizeMB}
               onChange={(e) => handleTargetChange(parseFloat(e.target.value) || 4.5)}
-              className="w-16 bg-transparent text-slate-200 text-xs px-1 text-center font-mono tabular-nums focus:outline-none"
+              className="w-16 bg-transparent text-slate-200 text-xs px-1 text-center font-mono tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 rounded"
             />
             <span className="text-[11px] text-slate-400 pr-1">MB</span>
             <button
@@ -284,6 +285,7 @@ export const CompressionControls: React.FC<CompressionControlsProps> = ({
                 </div>
                 <input
                   type="range"
+                  aria-label="JPEG quality"
                   min="0.2"
                   max="0.9"
                   step="0.05"
@@ -339,7 +341,7 @@ export const CompressionControls: React.FC<CompressionControlsProps> = ({
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
         <div className="text-xs text-slate-400 flex items-center gap-2">
           <span>{pageCount} total pages detected</span>
-          <span className="text-slate-600">·</span>
+          <span className="text-slate-400">·</span>
           <span>Targeting $\le$ {settings.targetSizeMB} MB</span>
         </div>
 

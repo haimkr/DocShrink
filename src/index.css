@@ -19,8 +19,6 @@ html, body {
   /* Prevent mobile browsers from arbitrarily inflating font sizes */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  /* Disable double-tap-to-zoom on touch */
-  touch-action: pan-y;
 }
 
 /* Ensure all buttons and touch targets don't trigger browser zoom */
@@ -31,4 +29,12 @@ button, a, input, select, textarea {
 /* File inputs must have >= 16px font-size to prevent mobile iOS/Chrome auto-zoom on click */
 input[type="file"] {
   font-size: 16px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

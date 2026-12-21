@@ -82,7 +82,7 @@ export const SplitAdvisorBanner: React.FC<SplitAdvisorBannerProps> = ({
 
         {/* Action Buttons */}
         {pageCount > 1 && (
-        <div className="flex items-center gap-3 shrink-0 self-end lg:self-center">
+        <div className="flex flex-wrap items-center justify-end gap-3 lg:shrink-0 self-end lg:self-center">
           <button
             onClick={onOpenSplitter}
             className="px-3.5 py-2 text-xs font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg transition-colors whitespace-nowrap flex items-center gap-1.5"

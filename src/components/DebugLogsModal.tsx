@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { logger, type LogEntry } from '../utils/logger';
 
+import { useDialog } from '../utils/useDialog';
 interface DebugLogsModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -24,6 +25,7 @@ export const DebugLogsModal: React.FC<DebugLogsModalProps> = ({
   onClose,
   isHebrew = true,
 }) => {
+  const dialogRef = useDialog<HTMLDivElement>(isOpen, onClose);
   const [logs, setLogs] = useState<LogEntry[]>([]);
   const [filter, setFilter] = useState<'all' | 'error' | 'info'>('all');
   const [copied, setCopied] = useState(false);
@@ -66,9 +68,12 @@ export const DebugLogsModal: React.FC<DebugLogsModalProps> = ({
 
   return (
     <div
+      ref={dialogRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-sm"
+      aria-label={isHebrew ? 'יומן שגיאות ודיבוג' : 'Diagnostic logs'}
+      className="outline-none fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-sm"
       dir={isHebrew ? 'rtl' : 'ltr'}
     >
       <div className="bg-slate-900 border border-slate-700/80 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
@@ -96,6 +101,7 @@ export const DebugLogsModal: React.FC<DebugLogsModalProps> = ({
           <button
             type="button"
             onClick={onClose}
+            aria-label={isHebrew ? 'סגור' : 'Close'}
             className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors touch-manipulation"
           >
             <X className="w-4 h-4" />
@@ -176,9 +182,9 @@ export const DebugLogsModal: React.FC<DebugLogsModalProps> = ({
         </div>
 
         {/* Log Entries Container */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-2 font-mono text-xs max-h-[55vh]" dir="ltr">
+        <div tabIndex={0} className="flex-1 overflow-y-auto p-4 space-y-2 font-mono text-xs max-h-[55vh]" dir="ltr">
           {filteredLogs.length === 0 ? (
-            <div className="text-center py-10 text-slate-500 font-sans">
+            <div className="text-center py-10 text-slate-400 font-sans">
               <Bug className="w-8 h-8 mx-auto mb-2 opacity-40" />
               <p>{isHebrew ? 'אין רשומות לוג להצגה' : 'No logs recorded'}</p>
             </div>
@@ -207,7 +213,7 @@ export const DebugLogsModal: React.FC<DebugLogsModalProps> = ({
                 <div className="break-all font-sans text-xs">{entry.message}</div>
 
                 {entry.data && (
-                  <pre className="mt-1.5 p-1.5 bg-black/40 rounded text-[10px] text-slate-400 overflow-x-auto whitespace-pre-wrap max-h-36">
+                  <pre tabIndex={0} className="mt-1.5 p-1.5 bg-black/40 rounded text-[10px] text-slate-400 overflow-x-auto whitespace-pre-wrap max-h-36">
                     {typeof entry.data === 'string'
                       ? entry.data
                       : JSON.stringify(entry.data, null, 2)}
