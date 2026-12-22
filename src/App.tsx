@@ -12,6 +12,7 @@ import {
   Terminal,
   AlertTriangle,
   X,
+  Smartphone,
 } from 'lucide-react';
 import type {
   PDFDocumentInfo,
@@ -25,6 +26,7 @@ import {
 } from './utils/pdfEngine';
 import { generateSamplePdf } from './utils/samplePdfs';
 import { logger } from './utils/logger';
+import { useInstallOffer } from './utils/install';
 import { StudentModeHebrew } from './components/StudentModeHebrew';
 import { Dropzone } from './components/Dropzone';
 import { DocumentOverview } from './components/DocumentOverview';
@@ -194,6 +196,7 @@ export default function App() {
   };
 
   const isHebrew = appMode === 'simple-hebrew';
+  const installOffer = useInstallOffer();
 
   useEffect(() => {
     window.document.documentElement.lang = isHebrew ? 'he' : 'en';
@@ -321,6 +324,30 @@ export default function App() {
                 <X className="w-3.5 h-3.5" />
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Install Offer (only where the browser supports it) */}
+      {installOffer.canInstall && !installOffer.isDismissed && (
+        <div className="bg-slate-900 border-b border-slate-800 px-4 py-2">
+          <div className="max-w-7xl mx-auto flex items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={installOffer.install}
+              className="px-4 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors flex items-center gap-1.5 min-h-[36px] touch-manipulation"
+            >
+              <Smartphone className="w-4 h-4" />
+              <span>{isHebrew ? 'התקנה כאפליקציה' : 'Install as an app'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={installOffer.dismiss}
+              aria-label={isHebrew ? 'סגירת הצעת ההתקנה' : 'Dismiss the install offer'}
+              className="p-2.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
+            >
+              <X className="w-4 h-4" />
+            </button>
           </div>
         </div>
       )}
@@ -517,6 +544,14 @@ export default function App() {
           <a href="./third-party-licenses.txt" target="_blank" rel="noreferrer" className="text-blue-400 hover:text-blue-300 underline">
             {isHebrew ? 'רישיונות קוד פתוח' : 'Open source licenses'}
           </a>
+          {installOffer.canInstall && (
+            <>
+              {' · '}
+              <button type="button" onClick={installOffer.install} className="text-blue-400 hover:text-blue-300 underline">
+                {isHebrew ? 'התקנה כאפליקציה' : 'Install as an app'}
+              </button>
+            </>
+          )}
         </p>
       </footer>
     </div>
