@@ -27,6 +27,7 @@ import {
 import { generateSamplePdf } from './utils/samplePdfs';
 import { logger } from './utils/logger';
 import { useInstallOffer } from './utils/install';
+import { APP_VERSION, useUpdateAvailable } from './utils/appVersion';
 import { StudentModeHebrew } from './components/StudentModeHebrew';
 import { Dropzone } from './components/Dropzone';
 import { DocumentOverview } from './components/DocumentOverview';
@@ -197,6 +198,7 @@ export default function App() {
 
   const isHebrew = appMode === 'simple-hebrew';
   const installOffer = useInstallOffer();
+  const isUpdateAvailable = useUpdateAvailable(document !== null || isLoadingDoc);
   const isPhone = window.matchMedia('(pointer: coarse)').matches;
   const installLabel = isHebrew
     ? isPhone ? 'הוספה למסך הבית' : 'הוספת קיצור דרך למחשב'
@@ -329,6 +331,24 @@ export default function App() {
               </button>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Shown instead of reloading by itself while a file is open */}
+      {isUpdateAvailable && (
+        <div role="status" className="bg-slate-900 border-b border-slate-800 px-4 py-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-slate-200">
+          <span>
+            {isHebrew
+              ? 'יש גרסה חדשה. הורידו קודם את הקובץ, ואז רעננו.'
+              : 'A new version is available. Download your file first, then refresh.'}
+          </span>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="px-3 py-1.5 font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors min-h-[36px] touch-manipulation"
+          >
+            {isHebrew ? 'רענון' : 'Refresh'}
+          </button>
         </div>
       )}
 
@@ -559,6 +579,8 @@ export default function App() {
               </button>
             </>
           )}
+          {' · '}
+          {isHebrew ? 'גרסה' : 'Version'} <span dir="ltr">{APP_VERSION}</span>
         </p>
       </footer>
     </div>

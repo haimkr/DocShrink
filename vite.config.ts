@@ -81,11 +81,25 @@ function thirdPartyLicenses(): Plugin {
   };
 }
 
+/** Writes `version.json`, which open pages compare with their own version to find updates. */
+function versionFile(version: string): Plugin {
+  return {
+    name: 'version-file',
+    apply: 'build',
+    generateBundle() {
+      this.emitFile({type: 'asset', fileName: 'version.json', source: JSON.stringify({version})});
+    },
+  };
+}
+
 export default defineConfig(() => {
+  // Build time in UTC, for example 2026.12.22.1638
+  const version = new Date().toISOString().slice(0, 16).replace(/[-T]/g, '.').replace(':', '');
   return {
     // Relative paths, so the build works at a domain root and under any GitHub Pages sub-path.
     base: './',
-    plugins: [react(), tailwindcss(), pdfjsCMaps(), thirdPartyLicenses()],
+    plugins: [react(), tailwindcss(), pdfjsCMaps(), thirdPartyLicenses(), versionFile(version)],
+    define: {__APP_VERSION__: JSON.stringify(version)},
     resolve: {
       alias: {
         '@': rootDir,
