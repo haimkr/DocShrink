@@ -6,7 +6,7 @@
 
 **לאתר:** https://haimkr.github.io/DocShrink/
 
-**התקנה בטלפון:** באנדרואיד פותחים את האתר ב-Chrome ולוחצים על "התקנה כאפליקציה". באייפון בוחרים "הוסף למסך הבית" בתפריט השיתוף.
+**הוספה למסך הבית:** באנדרואיד פותחים את האתר ב-Chrome ולוחצים על "הוספה למסך הבית". באייפון בוחרים "הוסף למסך הבית" בתפריט השיתוף. האתר נפתח כמו אפליקציה, בלי הורדה מחנות.
 
 מצאתם תקלה או שיש לכם רעיון? [כתבו כאן](https://github.com/haimkr/DocShrink/issues). אל תצרפו קבצים עם מידע אישי, כי כולם יכולים לראות אותם.
 
@@ -18,7 +18,7 @@ A free tool that shrinks PDF files and splits them into smaller parts, in Hebrew
 
 **Try it:** https://haimkr.github.io/DocShrink/
 
-**Install it on a phone:** on Android, open the site in Chrome and tap the install button. On iPhone, choose Add to Home Screen in the share menu.
+**Add it to your home screen:** on Android, open the site in Chrome and tap Add to Home Screen. On iPhone, choose Add to Home Screen in the share menu. It opens like an app, with no app store download.
 
 Found a problem or have an idea? [Open an issue](https://github.com/haimkr/DocShrink/issues). Issues are public, so don't attach files with personal information.
 

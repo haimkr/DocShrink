@@ -197,6 +197,10 @@ export default function App() {
 
   const isHebrew = appMode === 'simple-hebrew';
   const installOffer = useInstallOffer();
+  const isPhone = window.matchMedia('(pointer: coarse)').matches;
+  const installLabel = isHebrew
+    ? isPhone ? 'הוספה למסך הבית' : 'הוספת קיצור דרך למחשב'
+    : isPhone ? 'Add to Home Screen' : 'Add a shortcut';
 
   useEffect(() => {
     window.document.documentElement.lang = isHebrew ? 'he' : 'en';
@@ -338,17 +342,20 @@ export default function App() {
               className="px-4 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors flex items-center gap-1.5 min-h-[36px] touch-manipulation"
             >
               <Smartphone className="w-4 h-4" />
-              <span>{isHebrew ? 'התקנה כאפליקציה' : 'Install as an app'}</span>
+              <span>{installLabel}</span>
             </button>
             <button
               type="button"
               onClick={installOffer.dismiss}
-              aria-label={isHebrew ? 'סגירת הצעת ההתקנה' : 'Dismiss the install offer'}
+              aria-label={isHebrew ? 'סגירת ההצעה' : 'Dismiss this offer'}
               className="p-2.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
+          <p className="mt-1 text-center text-xs text-slate-400">
+            {isHebrew ? 'נפתח כמו אפליקציה, בלי הורדה מחנות' : 'Opens like an app, with no app store download'}
+          </p>
         </div>
       )}
 
@@ -548,7 +555,7 @@ export default function App() {
             <>
               {' · '}
               <button type="button" onClick={installOffer.install} className="text-blue-400 hover:text-blue-300 underline">
-                {isHebrew ? 'התקנה כאפליקציה' : 'Install as an app'}
+                {installLabel}
               </button>
             </>
           )}
