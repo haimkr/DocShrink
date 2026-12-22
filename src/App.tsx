@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import {
-  FileDown,
   Sparkles,
   Scissors,
   ShieldCheck,
@@ -218,9 +217,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
           {/* Logo & Product Identity */}
           <div className="flex items-center gap-2.5 shrink-0">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 text-white flex items-center justify-center shadow-lg shadow-blue-500/25">
-              <FileDown className="w-5 h-5" />
-            </div>
+            <img src="./icon.svg" alt="" className="w-10 h-10 shadow-lg shadow-blue-500/25 rounded-xl" />
             <div>
               <span className="font-extrabold text-base tracking-tight text-white block leading-none">
                 DocShrink
