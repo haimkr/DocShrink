@@ -190,7 +190,7 @@ export const SplitManagerModal: React.FC<SplitManagerModalProps> = ({
         {/* Modal Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950/50">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center">
+            <div className="w-8 h-8 shrink-0 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center">
               <Scissors className="w-4 h-4" />
             </div>
             <div>
@@ -429,7 +429,7 @@ export const SplitManagerModal: React.FC<SplitManagerModalProps> = ({
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
                   <button
                     type="button"
                     disabled={isDownloadingDirect}

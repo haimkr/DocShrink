@@ -21,6 +21,13 @@ html, body {
   text-size-adjust: 100%;
 }
 
+/* Long text next to an icon must not squeeze the icon on narrow screens */
+@layer base {
+  svg.lucide {
+    flex-shrink: 0;
+  }
+}
+
 /* Ensure all buttons and touch targets don't trigger browser zoom */
 button, a, input, select, textarea {
   touch-action: manipulation;
